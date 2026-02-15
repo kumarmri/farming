@@ -1,0 +1,45 @@
+{
+  "name": "KrishiMitra AI - Agriculture Platform",
+  "short_name": "KrishiMitra",
+  "description": "India's First Agentic AI Platform for Agriculture",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a4d3c",
+  "theme_color": "#2dd4bf",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%230a4d3c' width='192' height='192'/%3E%3Ctext x='96' y='140' text-anchor='middle' font-size='120' fill='%232dd4bf'%3E🌾%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%230a4d3c' width='512' height='512'/%3E%3Ctext x='256' y='380' text-anchor='middle' font-size='320' fill='%232dd4bf'%3E🌾%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["agriculture", "productivity", "utilities"],
+  "lang": "hi",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'%3E%3Crect fill='%230a4d3c' width='540' height='720'/%3E%3Ctext x='270' y='360' text-anchor='middle' font-size='80' fill='%23fff'%3EKrishiMitra AI Demo%3C/text%3E%3C/svg%3E",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "label": "Home Screen"
+    }
+  ],
+  "features": [
+    "Disease Detection with 94% accuracy",
+    "Voice Assistant in 22 Indian languages",
+    "Real-time Mandi Prices from 3000+ markets",
+    "Smart Irrigation with IoT sensors",
+    "Weather Forecasts",
+    "Government Schemes Integration"
+  ]
+}

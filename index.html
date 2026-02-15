@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiMitra AI - Premium Demo Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a4d3c;
+            --primary-light: #1a7f64;
+            --accent: #2dd4bf;
+            --accent-glow: rgba(45, 212, 191, 0.3);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #2d5f3f 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            25% { transform: translate(100px, -100px) scale(1.5); opacity: 0.6; }
+            50% { transform: translate(-50px, -200px) scale(1); opacity: 0.3; }
+            75% { transform: translate(-100px, -50px) scale(1.2); opacity: 0.5; }
+        }
+
+        /* Main container */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        /* Top navigation bar */
+        .top-nav {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .lang-selector {
+            background: var(--glass);
+            border: 1px solid var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-selector:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .demo-mode-toggle {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            border: none;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(239, 68, 68, 0.8); }
+        }
+
+        /* Hero section */
+        .hero-section {
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease-out;
+            background: linear-gradient(135deg, white, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: slideDown 1s ease-out;
+        }
+
+        .live-stats-banner {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .stat-pill {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            border: 1px solid var(--accent);
+            animation: slideUp 1s ease-out;
+            transition: all 0.3s;
+        }
+
+        .stat-pill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main content area */
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Feature grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, var(--accent-glow));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px var(--accent-glow);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .feature-desc {
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* Interactive demo section */
+        .demo-panel {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(30px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 2px solid var(--accent);
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .demo-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .demo-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .demo-tab {
+            background: var(--glass);
+            border: 2px solid transparent;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .demo-tab:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .demo-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .demo-content {
+            display: none;
+        }
+
+        .demo-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Camera simulation */
+        .camera-viewport {
+            background: #000;
+            border-radius: 1rem;
+            aspect-ratio: 16/9;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .camera-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .scan-frame {
+            border: 3px solid var(--accent);
+            width: 80%;
+            height: 80%;
+            position: relative;
+            animation: scan-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scan-pulse {
+            0%, 100% { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+            50% { border-color: var(--success); box-shadow: 0 0 40px rgba(16, 185, 129, 0.5); }
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: scanning 2s linear infinite;
+        }
+
+        @keyframes scanning {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* Results panel */
+        .results-panel {
+            background: var(--glass);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .disease-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--danger);
+        }
+
+        .confidence-badge {
+            background: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+        }
+
+        .treatment-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Voice assistant */
+        .voice-interface {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .voice-button {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            border: none;
+            cursor: pointer;
+            font-size: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .voice-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 60px var(--accent-glow);
+        }
+
+        .voice-button.listening {
+            animation: listening-pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes listening-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); box-shadow: 0 20px 80px var(--accent-glow); }
+        }
+
+        .voice-text {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            min-height: 3rem;
+        }
+
+        /* Chat interface */
+        .chat-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message-user {
+            background: rgba(59, 130, 246, 0.3);
+            padding: 1rem;
+            border-radius: 1rem 1rem 1rem 0;
+            margin-left: auto;
+            max-width: 70%;
+        }
+
+        .message-ai {
+            background: var(--glass);
+            padding: 1rem;
+            border-radius: 1rem 1rem 0 1rem;
+            max-width: 70%;
+            border-left: 3px solid var(--accent);
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-top: 1px solid var(--glass);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: var(--glass);
+            border: 1px solid var(--accent);
+            color: white;
+            padding: 1rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+        }
+
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px var(--accent-glow);
+        }
+
+        /* Market dashboard */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .market-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .market-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .crop-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .market-location {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .price-display {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-change {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .price-up {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .price-down {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        /* Weather widget */
+        .weather-widget {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3));
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .weather-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: 800;
+        }
+
+        .weather-icon {
+            font-size: 5rem;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .forecast-day {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid var(--glass);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--primary);
+            border: 2px solid var(--accent);
+            border-radius: 2rem;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            animation: slideUp 0.4s;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .market-grid { grid-template-columns: 1fr; }
+            .forecast-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Success animations */
+        .success-check {
+            color: var(--success);
+            font-size: 4rem;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            transition: width 0.3s;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="logo-section">
+                <div class="logo">🌾</div>
+                <div class="brand-name">KrishiMitra AI</div>
+            </div>
+            <div class="nav-actions">
+                <select class="lang-selector" id="langSelector">
+                    <option value="hi">हिन्दी</option>
+                    <option value="en">English</option>
+                    <option value="mr">मराठी</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="demo-mode-toggle" onclick="togglePresentationMode()">
+                    🎯 Presentation Mode
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">India's First Agentic AI Platform for Agriculture</h1>
+            <p class="hero-subtitle">भारत का पहला एजेंटिक AI कृषि प्लेटफ़ॉर्म</p>
+            
+            <div class="live-stats-banner">
+                <div class="stat-pill">
+                    <span class="stat-value" id="farmerCount">500+</span>
+                    <span class="stat-label">Farmers Onboarded</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-value" id="diseaseDetections">12,500+</span>
+                    <span class="stat-label">Disease Detections</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-value" id="accuracyRate">94.2%</span>
+                    <span class="stat-label">AI Accuracy</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-value" id="costSavings">₹28L+</span>
+                    <span class="stat-label">Farmer Savings</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-wrapper">
+            <!-- Feature Cards -->
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showDemo('disease')">
+                    <span class="feature-icon">🔬</span>
+                    <h3 class="feature-title">रोग पहचान | Disease Detection</h3>
+                    <p class="feature-desc">AI-powered leaf scanning with 94% accuracy. Detects 61+ diseases across 10 major crops in 2 seconds.</p>
+                    <span class="feature-badge">✨ Click to Demo</span>
+                </div>
+
+                <div class="feature-card" onclick="showDemo('voice')">
+                    <span class="feature-icon">🎤</span>
+                    <h3 class="feature-title">वॉइस असिस्टेंट | Voice AI</h3>
+                    <p class="feature-desc">Speak in 22 Indian languages. Voice-first interface designed for low-literacy farmers.</p>
+                    <span class="feature-badge">✨ Click to Demo</span>
+                </div>
+
+                <div class="feature-card" onclick="showDemo('market')">
+                    <span class="feature-icon">📊</span>
+                    <h3 class="feature-title">बाजार भाव | Market Intelligence</h3>
+                    <p class="feature-desc">Real-time prices from 3,000+ mandis. AI-powered 7-day price forecasts.</p>
+                    <span class="feature-badge">✨ Click to Demo</span>
+                </div>
+
+                <div class="feature-card" onclick="showDemo('weather')">
+                    <span class="feature-icon">☁️</span>
+                    <h3 class="feature-title">मौसम | Weather Forecast</h3>
+                    <p class="feature-desc">Hyperlocal 72-hour forecasts. Rain alerts and farming advisories.</p>
+                    <span class="feature-badge">✨ Click to Demo</span>
+                </div>
+
+                <div class="feature-card" onclick="showDemo('irrigation')">
+                    <span class="feature-icon">💧</span>
+                    <h3 class="feature-title">स्मार्ट सिंचाई | Smart Irrigation</h3>
+                    <p class="feature-desc">IoT-based soil moisture monitoring. Save up to 31% water with precision scheduling.</p>
+                    <span class="feature-badge">✨ Click to Demo</span>
+                </div>
+
+                <div class="feature-card" onclick="showDemo('schemes')">
+                    <span class="feature-icon">📄</span>
+                    <h3 class="feature-title">सरकारी योजनाएं | Government Schemes</h3>
+                    <p class="feature-desc">PM-KISAN, PMFBY, KCC - all schemes in one place. Auto-apply eligible schemes.</p>
+                    <span class="feature-badge">✨ Click to Demo</span>
+                </div>
+            </div>
+
+            <!-- Interactive Demo Panel -->
+            <div class="demo-panel">
+                <div class="demo-header">
+                    <h2 class="demo-title">🎬 Interactive Live Demo</h2>
+                    <p>Click any feature above or choose a module below</p>
+                </div>
+
+                <div class="demo-tabs">
+                    <button class="demo-tab active" data-tab="disease" onclick="switchTab('disease')">
+                        🔬 Disease Detection
+                    </button>
+                    <button class="demo-tab" data-tab="voice" onclick="switchTab('voice')">
+                        🎤 Voice Assistant
+                    </button>
+                    <button class="demo-tab" data-tab="market" onclick="switchTab('market')">
+                        📊 Market Prices
+                    </button>
+                    <button class="demo-tab" data-tab="weather" onclick="switchTab('weather')">
+                        ☁️ Weather
+                    </button>
+                </div>
+
+                <!-- Disease Detection Demo -->
+                <div class="demo-content active" id="demo-disease">
+                    <div class="camera-viewport">
+                        <img src="data:image/svg+xml,%3Csvg width='800' height='450' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='800' height='450' fill='%23000'/%3E%3Ctext x='400' y='225' text-anchor='middle' fill='%2 3fff' font-size='24'%3E📷 Camera View%3C/text%3E%3C/svg%3E" class="camera-preview" alt="Camera">
+                        <div class="camera-overlay" id="cameraOverlay">
+                            <div class="scan-frame">
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="demo-tab" style="width: 100%; margin-bottom: 1rem;" onclick="startScan()">
+                        📸 Scan Leaf for Disease
+                    </button>
+                    <div class="results-panel" id="diseaseResults" style="display: none;">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Voice Assistant Demo -->
+                <div class="demo-content" id="demo-voice">
+                    <div class="voice-interface">
+                        <h3>🎤 बोलें... / Speak...</h3>
+                        <button class="voice-button" id="voiceButton" onclick="toggleVoice()">
+                            🎙️
+                        </button>
+                        <div class="voice-text" id="voiceText">
+                            Tap the microphone and speak your question in Hindi or English
+                        </div>
+                        <div class="progress-bar" id="voiceProgress" style="display: none;">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message">
+                                <div class="message-ai">
+                                    नमस्ते! मैं KrishiMitra AI हूं। आप मुझसे खेती के बारे में कुछ भी पूछ सकते हैं। 🌾
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="अपना सवाल यहां टाइप करें... / Type your question..." onkeypress="if(event.key==='Enter') sendChat()">
+                            <button class="send-button" onclick="sendChat()">भेजें 📤</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Prices Demo -->
+                <div class="demo-content" id="demo-market">
+                    <h3 style="margin-bottom: 1.5rem;">📊 Live Mandi Prices</h3>
+                    <div class="market-grid" id="marketGrid">
+                        <!-- Market cards will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Weather Demo -->
+                <div class="demo-content" id="demo-weather">
+                    <div class="weather-widget">
+                        <div class="weather-main">
+                            <div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">यवतमाल, महाराष्ट्र</h3>
+                                <div class="temperature" id="currentTemp">32°C</div>
+                                <p style="opacity: 0.8;">Partly Cloudy | आंशिक बादल</p>
+                            </div>
+                            <div class="weather-icon">⛅</div>
+                        </div>
+                        
+                        <h4 style="margin: 2rem 0 1rem 0;">72-Hour Forecast</h4>
+                        <div class="forecast-grid">
+                            <div class="forecast-day">
+                                <div style="font-weight: 700; margin-bottom: 0.5rem;">Today</div>
+                                <div style="font-size: 2rem;">☀️</div>
+                                <div style="font-size: 1.3rem; font-weight: 700; margin-top: 0.5rem;">32°C</div>
+                                <div style="opacity: 0.7; font-size: 0.9rem;">Clear</div>
+                            </div>
+                            <div class="forecast-day">
+                                <div style="font-weight: 700; margin-bottom: 0.5rem;">Tomorrow</div>
+                                <div style="font-size: 2rem;">⛅</div>
+                                <div style="font-size: 1.3rem; font-weight: 700; margin-top: 0.5rem;">30°C</div>
+                                <div style="opacity: 0.7; font-size: 0.9rem;">Cloudy</div>
+                            </div>
+                            <div class="forecast-day">
+                                <div style="font-weight: 700; margin-bottom: 0.5rem;">Day 3</div>
+                                <div style="font-size: 2rem;">🌧️</div>
+                                <div style="font-size: 1.3rem; font-weight: 700; margin-top: 0.5rem;">28°C</div>
+                                <div style="opacity: 0.7; font-size: 0.9rem;">Rain 75%</div>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 1rem; margin-top: 2rem;">
+                            <strong>🌾 Farming Advisory:</strong><br>
+                            बारिश से पहले स्प्रे का काम खत्म कर लें। कल शाम तक सभी कीटनाशक छिड़काव पूरा करें।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">✕</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Generate background particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particles.appendChild(particle);
+            }
+        }
+
+        // Animate live stats
+        function animateStats() {
+            let farmers = 500;
+            let detections = 12500;
+            
+            const interval = setInterval(() => {
+                farmers += Math.floor(Math.random() * 3);
+                detections += Math.floor(Math.random() * 10);
+                
+                document.getElementById('farmerCount').textContent = farmers + '+';
+                document.getElementById('diseaseDetections').textContent = detections.toLocaleString() + '+';
+            }, 3000);
+        }
+
+        // Switch demo tabs
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.demo-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.demo-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`demo-${tab}`).classList.add('active');
+        }
+
+        // Show specific demo
+        function showDemo(type) {
+            switchTab(type);
+            document.querySelector('.demo-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Disease detection simulation
+        function startScan() {
+            const overlay = document.getElementById('cameraOverlay');
+            const results = document.getElementById('diseaseResults');
+            
+            overlay.innerHTML = '<div class="spinner"></div>';
+            results.style.display = 'none';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                results.style.display = 'block';
+                results.innerHTML = `
+                    <div class="result-header">
+                        <div>
+                            <div class="disease-name">🚨 Pink Bollworm Detected</div>
+                            <div style="color: #f59e0b; font-size: 1.1rem; margin-top: 0.5rem;">गुलाबी सुंडी का संक्रमण</div>
+                        </div>
+                        <div class="confidence-badge">94% Confidence</div>
+                    </div>
+                    
+                    <div class="treatment-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">💊 Recommended Treatment</h4>
+                        <p><strong>Chemical:</strong> Chlorpyriphos 20EC @ 2ml/litre</p>
+                        <p><strong>Application:</strong> Spray early morning or evening</p>
+                        <p><strong>Cost:</strong> ₹180 per acre</p>
+                        <p><strong>Timing:</strong> Within 48 hours</p>
+                        <p><strong>Nearest Dealer:</strong> श्री राम एग्रो, 3.2 km away</p>
+                    </div>
+
+                    <div class="treatment-card">
+                        <h4 style="color: var(--success); margin-bottom: 1rem;">🌿 Organic Alternative</h4>
+                        <p><strong>Treatment:</strong> Neem Oil + Pheromone Traps</p>
+                        <p><strong>Dosage:</strong> 5ml/litre + 5 traps/acre</p>
+                        <p><strong>Cost:</strong> ₹250 per acre</p>
+                        <p><strong>Effectiveness:</strong> 78%</p>
+                    </div>
+
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(239, 68, 68, 0.2); border-radius: 1rem;">
+                        <strong>⚠️ Warning:</strong> If untreated, expect 30-40% yield loss. Act within 48 hours!
+                    </div>
+                `;
+            }, 3000);
+        }
+
+        // Voice assistant
+        let isListening = false;
+        
+        function toggleVoice() {
+            const button = document.getElementById('voiceButton');
+            const text = document.getElementById('voiceText');
+            const progress = document.getElementById('voiceProgress');
+            
+            isListening = !isListening;
+            
+            if (isListening) {
+                button.classList.add('listening');
+                text.textContent = '🎤 सुन रहा हूं... Listening...';
+                progress.style.display = 'block';
+                
+                let width = 0;
+                const progressInterval = setInterval(() => {
+                    width += 10;
+                    progress.querySelector('.progress-fill').style.width = width + '%';
+                    if (width >= 100) clearInterval(progressInterval);
+                }, 200);
+                
+                setTimeout(() => {
+                    stopVoice();
+                    simulateVoiceResponse();
+                }, 2000);
+            }
+        }
+
+        function stopVoice() {
+            isListening = false;
+            document.getElementById('voiceButton').classList.remove('listening');
+            document.getElementById('voiceProgress').style.display = 'none';
+        }
+
+        function simulateVoiceResponse() {
+            const text = document.getElementById('voiceText');
+            text.textContent = 'You said: "मेरी फसल में कीड़े लग गए हैं"';
+            
+            setTimeout(() => {
+                addChatMessage('user', 'मेरी फसल में कीड़े लग गए हैं');
+                setTimeout(() => {
+                    addChatMessage('ai', 'मुझे अफसोस है कि आपकी फसल में कीड़ों का प्रकोप है। कृपया मुझे बताएं:<br><br>1. आप कौन सी फसल उगा रहे हैं?<br>2. कीड़े किस रंग के हैं?<br>3. क्या आप पत्ती की फोटो ले सकते हैं?<br><br>मैं तुरंत सही इलाज बता सकता हूं। 🔬');
+                }, 1000);
+            }, 500);
+        }
+
+        // Chat functionality
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addChatMessage('user', message);
+            input.value = '';
+            
+            setTimeout(() => {
+                const responses = [
+                    'यह एक अच्छा सवाल है! मैं आपकी मदद कर सकता हूं। क्या आप मुझे अपनी फसल के बारे में और बता सकते हैं?',
+                    'मुझे इसके बारे में जानकारी देने दें। आपकी फसल कौन सी है और आप किस जिले में हैं?',
+                    'बिल्कुल! मैं आपकी इसमें मदद कर सकता हूं। कृपया कुछ और विवरण दें।',
+                    'अच्छा सवाल! क्या आप चाहते हैं कि मैं आपको इसके बारे में हिंदी या अंग्रेजी में बताऊं?'
+                ];
+                
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                addChatMessage('ai', response);
+            }, 1000);
+        }
+
+        function addChatMessage(type, text) {
+            const messages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            messageDiv.innerHTML = `<div class="message-${type}">${text}</div>`;
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Market prices
+        function loadMarketPrices() {
+            const crops = [
+                { name: 'कपास | Cotton', location: 'यवतमाल', price: '₹6,200', change: '+3.2%', up: true },
+                { name: 'सोयाबीन | Soybean', location: 'इंदौर', price: '₹4,850', change: '-1.5%', up: false },
+                { name: 'प्याज | Onion', location: 'लासलगांव', price: '₹1,400', change: '+8.1%', up: true },
+                { name: 'धान | Paddy', location: 'तंजावुर', price: '₹2,180', change: '+0.5%', up: true },
+                { name: 'गेहूं | Wheat', location: 'इंदौर', price: '₹2,275', change: '+1.2%', up: true },
+                { name: 'मक्का | Maize', location: 'दावणगेरे', price: '₹1,950', change: '-0.8%', up: false }
+            ];
+
+            const grid = document.getElementById('marketGrid');
+            grid.innerHTML = '';
+            
+            crops.forEach(crop => {
+                const card = document.createElement('div');
+                card.className = 'market-card';
+                card.innerHTML = `
+                    <div class="crop-name">${crop.name}</div>
+                    <div class="market-location">📍 ${crop.location}</div>
+                    <div class="price-display">${crop.price}</div>
+                    <div class="price-change ${crop.up ? 'price-up' : 'price-down'}">
+                        ${crop.up ? '↗' : '↘'} ${crop.change}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Presentation mode
+        function togglePresentationMode() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <h2 style="color: var(--accent); margin-bottom: 1.5rem;">🎯 Presentation Mode Activated</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Perfect for investor demos and client presentations!
+                </p>
+                <ul style="margin: 2rem 0; line-height: 2;">
+                    <li>✅ All features are interactive</li>
+                    <li>✅ Real-time AI simulations</li>
+                    <li>✅ Bilingual interface (Hindi + English)</li>
+                    <li>✅ Professional animations</li>
+                    <li>✅ Works 100% offline</li>
+                </ul>
+                <div style="background: rgba(45, 212, 191, 0.2); padding: 1.5rem; border-radius: 1rem; border: 2px solid var(--accent); margin-top: 2rem;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">💡 Quick Tips:</h3>
+                    <p>• Click any feature card to jump to that demo</p>
+                    <p>• Use voice assistant for dramatic effect</p>
+                    <p>• Show disease detection for instant impact</p>
+                    <p>• Demo takes 5-7 minutes for complete walkthrough</p>
+                </div>
+                <button class="send-button" style="width: 100%; margin-top: 2rem;" onclick="closeModal()">
+                    Let's Present! 🚀
+                </button>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Initialize
+        window.onload = function() {
+            createParticles();
+            animateStats();
+            loadMarketPrices();
+            
+            // Update market prices every 10 seconds
+            setInterval(() => {
+                loadMarketPrices();
+            }, 10000);
+        };
+    </script>
+</body>
+</html>
